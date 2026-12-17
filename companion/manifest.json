@@ -1,18 +1,18 @@
 {
 	"$schema": "../node_modules/@companion-module/base/assets/manifest.schema.json",
 	"type": "connection",
-	"id": "your-module-name",
-	"name": "your-module-name",
-	"shortname": "module-shortname",
-	"description": "A short one line description of your module",
+	"id": "graphitact-live",
+	"name": "graphitact-live",
+	"shortname": "graphitact",
+	"description": "Control Graphitact Live cloud playout",
 	"version": "0.0.0",
 	"license": "MIT",
 	"repository": "git+https://github.com/bitfocus/companion-module-your-module-name.git",
 	"bugs": "https://github.com/bitfocus/companion-module-your-module-name/issues",
 	"maintainers": [
 		{
-			"name": "Your name",
-			"email": "Your email"
+			"name": "Tom Nestmann",
+			"email": "thomas@graphitct.de"
 		}
 	],
 	"runtime": {
@@ -22,7 +22,7 @@
 		"entrypoint": "../dist/main.js"
 	},
 	"legacyIds": [],
-	"manufacturer": "Your company",
-	"products": ["Your product"],
-	"keywords": []
+	"manufacturer": "Graphitact ltd.",
+	"products": ["Graphitact"],
+	"keywords": ["Graphics", "Playout", "Cloud", "HTML5", "CG", "3D", "2D", "Realtime", "Design", "Broadcast"]
 }
