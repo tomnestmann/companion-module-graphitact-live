@@ -1,29 +1,44 @@
-import type ModuleInstance from './main.js'
-
-export type ActionsSchema = {
-	sample_action: {
-		options: {
-			num: number
-		}
-	}
-}
+import type { ModuleInstance } from './main.js'
 
 export function UpdateActions(self: ModuleInstance): void {
 	self.setActionDefinitions({
-		sample_action: {
-			name: 'My First Action',
+		take: {
+			name: 'Playout: Take',
+			options: [],
+			callback: async () => {
+				self.log('info', 'Triggering Playout Take')
+			},
+		},
+		update: {
+			name: 'Playout: Update',
+			options: [],
+			callback: async () => {
+				self.log('info', 'Triggering Playout Update')
+			},
+		},
+		take_out: {
+			name: 'Playout: Take Out',
+			options: [],
+			callback: async () => {
+				self.log('info', 'Triggering Playout Take Out')
+			},
+		},
+		switch_mode: {
+			name: 'Switch Mode (Designer / Playout)',
 			options: [
 				{
-					id: 'num',
-					type: 'number',
-					label: 'Test',
-					default: 5,
-					min: 0,
-					max: 100,
+					id: 'mode',
+					type: 'dropdown',
+					label: 'Target Mode',
+					default: 'playout',
+					choices: [
+						{ id: 'playout', label: 'Playout' },
+						{ id: 'designer', label: 'Designer' },
+					],
 				},
 			],
 			callback: async (event) => {
-				console.log('Hello world!', event.options.num)
+				self.log('info', `Switching mode to: ${event.options.mode}`)
 			},
 		},
 	})

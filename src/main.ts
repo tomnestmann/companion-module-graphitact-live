@@ -1,23 +1,12 @@
-import { InstanceBase, InstanceStatus, type SomeCompanionConfigField } from '@companion-module/base'
+import { InstanceBase, runEntrypoint, InstanceStatus, SomeCompanionConfigField } from '@companion-module/base'
 import { GetConfigFields, type ModuleConfig } from './config.js'
-import { UpdateVariableDefinitions, type VariablesSchema } from './variables.js'
-import { UpgradeScripts } from './upgrades.js'
-import { UpdateActions, type ActionsSchema } from './actions.js'
-import { UpdateFeedbacks, type FeedbacksSchema } from './feedbacks.js'
+import { UpdateVariableDefinitions } from './variables.js'
+import { UpdateActions } from './actions.js'
+import { UpdateFeedbacks } from './feedbacks.js'
 import { UpdatePresets } from './presets.js'
 
-export type ModuleSchema = {
-	config: ModuleConfig
-	secrets: undefined
-	actions: ActionsSchema
-	feedbacks: FeedbacksSchema
-	variables: VariablesSchema
-}
-
-export { UpgradeScripts }
-
-export default class ModuleInstance extends InstanceBase<ModuleSchema> {
-	config!: ModuleConfig // Setup in init()
+export class ModuleInstance extends InstanceBase<ModuleConfig> {
+	config!: ModuleConfig
 
 	constructor(internal: unknown) {
 		super(internal)
@@ -25,15 +14,14 @@ export default class ModuleInstance extends InstanceBase<ModuleSchema> {
 
 	async init(config: ModuleConfig): Promise<void> {
 		this.config = config
-
 		this.updateStatus(InstanceStatus.Ok)
 
-		this.updateActions() // export actions
-		this.updateFeedbacks() // export feedbacks
-		this.updatePresets() // export Presets
-		this.updateVariableDefinitions() // export variable definitions
+		this.updateActions()
+		this.updateFeedbacks()
+		this.updateVariableDefinitions()
+		this.updatePresets()
 	}
-	// When module gets deleted
+
 	async destroy(): Promise<void> {
 		this.log('debug', 'destroy')
 	}
@@ -42,7 +30,6 @@ export default class ModuleInstance extends InstanceBase<ModuleSchema> {
 		this.config = config
 	}
 
-	// Return config fields for web config
 	getConfigFields(): SomeCompanionConfigField[] {
 		return GetConfigFields()
 	}
@@ -55,11 +42,13 @@ export default class ModuleInstance extends InstanceBase<ModuleSchema> {
 		UpdateFeedbacks(this)
 	}
 
-	updatePresets(): void {
-		UpdatePresets(this)
-	}
-
 	updateVariableDefinitions(): void {
 		UpdateVariableDefinitions(this)
 	}
+
+	updatePresets(): void {
+		UpdatePresets(this)
+	}
 }
+
+runEntrypoint(ModuleInstance, [])
